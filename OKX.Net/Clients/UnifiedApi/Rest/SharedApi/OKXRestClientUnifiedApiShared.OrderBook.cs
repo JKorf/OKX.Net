@@ -25,7 +25,7 @@ namespace OKX.Net.Clients.UnifiedApi
 
             var result = await _api.ExchangeData.GetOrderBookAsync(
                 request.Symbol!.GetSymbol(FormatSymbol),
-                depth: request.Limit ?? 20,
+                depth: request.Limit ?? 400,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<SharedOrderBook>(result);

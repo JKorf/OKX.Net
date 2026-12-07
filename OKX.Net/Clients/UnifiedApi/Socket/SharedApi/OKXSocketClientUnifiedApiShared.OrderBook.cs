@@ -10,7 +10,7 @@ namespace OKX.Net.Clients.UnifiedApi
     {
         #region Subscribe Order Book
 
-        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, new[] { 1, 5 })
+        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, new[] { 1, 5 }, false)
         {
             SupportsMultipleSymbols = true
         };
@@ -26,6 +26,38 @@ namespace OKX.Net.Clients.UnifiedApi
             var result = await _api.ExchangeData.SubscribeToOrderBookUpdatesAsync(symbols, type, update => handler(
                 update.ToType(
                     new SharedOrderBook(request.TradingMode == TradingMode.Spot ? SharedQuantityType.BaseAsset : SharedQuantityType.Contracts, update.Data.SequenceId, update.Data.Asks, update.Data.Bids))), ct).ConfigureAwait(false);
+
+            return result;
+        }
+
+        #endregion
+
+        #region Subscribe To Incremental Order Book Updates
+
+        public SubscribeIncrementalOrderBookOptions SubscribeIncrementalOrderBookOptions { get; } = new SubscribeIncrementalOrderBookOptions(_exchangeName, false, [400], false, SharedOrderBookSubscriptionType.SnapshotThenIncremental)
+        {
+        };
+        public async Task<WebSocketResult<UpdateSubscription>> SubscribeToIncrementalOrderBookUpdatesAsync(SubscribeOrderBookRequest request, Action<DataEvent<SharedIncrementalOrderBook>> handler, CancellationToken ct)
+        {
+            var validationError = SubscribeIncrementalOrderBookOptions.ValidateRequest(request, this);
+            if (validationError != null)
+                return WebSocketResult.Fail<UpdateSubscription>(_exchangeName, validationError);
+
+
+            var symbol = request.Symbol!.GetSymbol(FormatSymbol);
+            var result = await _api.ExchangeData.SubscribeToOrderBookUpdatesAsync(
+                symbol,
+                OrderBookType.OrderBook,
+                update => handler(update.ToType(
+                    new SharedIncrementalOrderBook(
+                        SharedQuantityType.BaseAsset,
+                        update.Data.PreviousSequenceId + 1,
+                        update.Data.SequenceId,
+                        update.Data.Asks,
+                        update.Data.Bids
+                        )
+                    {
+                    })), ct).ConfigureAwait(false);
 
             return result;
         }

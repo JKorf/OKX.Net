@@ -43,7 +43,8 @@ namespace OKX.Net.Clients.UnifiedApi
                 PlaceSpotOrderOptions,
                 CancelSpotOrderOptions,
                 PlaceFuturesOrderOptions,
-                CancelFuturesOrderOptions
+                CancelFuturesOrderOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

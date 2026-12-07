@@ -40,7 +40,8 @@ namespace OKX.Net.Interfaces.Clients.UnifiedApi
         IPlaceSpotOrderSocket,
         ICancelSpotOrderSocket,
         IPlaceFuturesOrderSocket,
-        ICancelFuturesOrderSocket
+        ICancelFuturesOrderSocket,
+        ISubscribeIncrementalOrderBookSocket
     {
     }
 }
