@@ -288,13 +288,12 @@ namespace OKX.Net.Clients.UnifiedApi
                 return HttpResult.Fail<SharedUserTrade[]>(result);
 
             var nextPageRequest = Pagination.GetNextPageRequest(
-                         () => Pagination.NextPageFromId(result.Data.Min(x => x.OrderId!.Value)),
+                         () => Pagination.NextPageFromId(result.Data.Min(x => x.BillId!.Value)),
                          result.Data.Length,
                          result.Data.Select(x => x.Time),
                          request.StartTime,
                          request.EndTime ?? DateTime.UtcNow,
-                         pageParams,
-                         maxAge: TimeSpan.FromDays(3));
+                         pageParams);
 
             return HttpResult.Ok(result, ExchangeHelpers.ApplyFilter(result.Data, x => x.Time, request.StartTime, request.EndTime, direction)
                 .Select(x =>
