@@ -13,7 +13,7 @@ namespace OKX.Net.UnitTests
     [NonParallelizable]
     internal class OKXRestIntegrationTests : RestIntegrationTest<OKXRestClient>
     {
-        public override bool Run { get; set; } = false;
+        public override bool Run { get; set; } = true;
 
         public OKXRestIntegrationTests()
         {
@@ -124,7 +124,7 @@ namespace OKX.Net.UnitTests
             await RunAndCheckResult(warnings, c => c.UnifiedApi.ExchangeData.GetPositionTiersAsync(InstrumentType.Futures, MarginMode.Cross, "BTC-USD", default, default, default, default, default), false, "data");
             await RunAndCheckResult(warnings, c => c.UnifiedApi.ExchangeData.GetInterestRatesAsync(default), false, "data");
             await RunAndCheckResult(warnings, c => c.UnifiedApi.ExchangeData.GetUnderlyingAsync(InstrumentType.Futures, default), false, "data");
-            await RunAndCheckResult(warnings, c => c.UnifiedApi.ExchangeData.GetInsuranceFundAsync(InstrumentType.Futures, InsuranceType.All, "BTC-USD", default, default, default, 100, default, default), false, "data");
+            await RunAndCheckResult(warnings, c => c.UnifiedApi.ExchangeData.GetInsuranceFundAsync(InstrumentType.Futures, InsuranceType.All, default, default, default, default, 100, "BTC-USD", default), false, "data");
             await RunAndCheckResult(warnings, c => c.UnifiedApi.ExchangeData.UnitConvertAsync(ConvertType.CurrencyToContract, "BTC-USD-SWAP", 1, ConvertUnit.Coin, 50000m, default), false, "data");
             await RunAndCheckResult(warnings, c => c.UnifiedApi.ExchangeData.GetTradeStatsTakerVolumeAsync("ETH", InstrumentType.Spot, KlineInterval.FiveMinutes, default, default, default), false, "data");
             await RunAndCheckResult(warnings, c => c.UnifiedApi.ExchangeData.GetTradeStatsMarginLendingRatioAsync("ETH", KlineInterval.FiveMinutes, default, default, default), false, "data");
