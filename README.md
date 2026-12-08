@@ -252,6 +252,13 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 5.11.0 - 08 Dec 2026
+    * Updated CryptoExchange.Net to v13.6.0
+    * Added Shared API SubscribeIncrementalOrderBookOptions implementation
+    * Added OKXClientOrderBookFactory and IClientOrderBookFactory DI service
+    * Updated default Shared API order book limits to the max available limit
+    * Fixed Shared API user trade pagination
+
 * Version 5.10.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Preserve per-order rejection details in single-order REST responses
