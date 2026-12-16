@@ -48,7 +48,7 @@ namespace OKX.Net.Clients.UnifiedApi
 
             return HttpResult.Ok(result, ExchangeHelpers.ApplyFilter(result.Data, x => x.FundingTime, request.StartTime, request.EndTime, direction)
                     .Select(x => 
-                        new SharedFundingRate(x.FundingRate, x.FundingTime))
+                        new SharedFundingRate(x.RealizedRate, x.FundingTime))
                     .ToArray(), nextPageRequest);
         }
 
