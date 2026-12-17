@@ -16,7 +16,7 @@ namespace OKX.Net.Clients.UnifiedApi;
 /// <inheritdoc />
 internal partial class OKXSocketClientUnifiedApi : SocketApiClient<OKXEnvironment, OKXAuthenticationProvider, OKXCredentials>, IOKXSocketClientUnifiedApi
 {
-    private readonly OKXSocketClientUnifiedSharedApi _sharedApi;
+    private readonly Lazy<OKXSocketClientUnifiedSharedApi> _sharedApi;
 
     public new OKXSocketOptions ClientOptions => (OKXSocketOptions)base.ClientOptions;
 
@@ -43,7 +43,7 @@ internal partial class OKXSocketClientUnifiedApi : SocketApiClient<OKXEnvironmen
         _demoTrading = options.Environment.Name == TradeEnvironmentNames.Testnet 
             || options.Environment.Name == OKXEnvironment.EuropeDemo.Name
             || options.Environment.Name == OKXEnvironment.UsDemo.Name;
-        _sharedApi = new OKXSocketClientUnifiedSharedApi(this);
+        _sharedApi = new(() => new OKXSocketClientUnifiedSharedApi(this));
 
         AddSystemSubscription(new OKXConnCountSubscription(_logger));
 
@@ -70,8 +70,8 @@ internal partial class OKXSocketClientUnifiedApi : SocketApiClient<OKXEnvironmen
 
     public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType messageType) => new OKXSocketMessageHandler();
 
-    public IOKXSocketClientUnifiedApiShared SharedClient => _sharedApi;
-    public IOKXSocketClientUnifiedSharedApi SharedApi => _sharedApi;
+    public IOKXSocketClientUnifiedApiShared SharedClient => _sharedApi.Value;
+    public IOKXSocketClientUnifiedSharedApi SharedApi => _sharedApi.Value;
 
     /// <inheritdoc />
     public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)

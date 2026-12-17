@@ -12,7 +12,7 @@ namespace OKX.Net.Clients.UnifiedApi;
 internal partial class OKXRestClientUnifiedApi : RestApiClient<OKXEnvironment, OKXAuthenticationProvider, OKXCredentials>, IOKXRestClientUnifiedApi
 {
     #region Internal Fields
-    private readonly OKXRestClientUnifiedSharedApi _sharedApi;
+    private readonly Lazy<OKXRestClientUnifiedSharedApi> _sharedApi;
     public new OKXRestOptions ClientOptions => (OKXRestOptions)base.ClientOptions;
 
     protected override IRestMessageHandler MessageHandler { get; } = new OKXRestMessageHandler(OKXErrors.ErrorMapping);
@@ -27,8 +27,8 @@ internal partial class OKXRestClientUnifiedApi : RestApiClient<OKXEnvironment, O
 
     public string ExchangeName => "OKX";
 
-    public IOKXRestClientUnifiedApiShared SharedClient => _sharedApi;
-    public IOKXRestClientUnifiedSharedApi SharedApi => _sharedApi;
+    public IOKXRestClientUnifiedApiShared SharedClient => _sharedApi.Value;
+    public IOKXRestClientUnifiedSharedApi SharedApi => _sharedApi.Value;
 
     internal OKXRestClientUnifiedApi(ILoggerFactory? loggerFactory, HttpClient? httpClient, OKXRestOptions options)
             : base(loggerFactory, OKXExchange.Metadata.Id, httpClient, options.Environment.RestAddress, options, options.UnifiedOptions)
@@ -39,7 +39,7 @@ internal partial class OKXRestClientUnifiedApi : RestApiClient<OKXEnvironment, O
         SubAccounts = new OKXRestClientUnifiedApiSubAccounts(this);
         CopyTrading = new OKXRestClientUnifiedApiCopyTrading(this);
 
-        _sharedApi = new OKXRestClientUnifiedSharedApi(this);
+        _sharedApi = new(() => new OKXRestClientUnifiedSharedApi(this));
 
         if (options.Environment.Name == TradeEnvironmentNames.Testnet
             || options.Environment.Name == OKXEnvironment.EuropeDemo.Name
