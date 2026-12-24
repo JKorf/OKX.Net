@@ -101,7 +101,7 @@ namespace OKX.Net.Clients.UnifiedApi
                 AveragePrice = orderDetails?.AveragePrice == 0 ? null : orderDetails?.AveragePrice,
                 OrderPrice = order.Data.OrderPrice,
                 OrderQuantity = new SharedOrderQuantity(contractQuantity: order.Data.Quantity),
-                QuantityFilled = new SharedOrderQuantity(contractQuantity: orderDetails?.QuantityFilled),
+                QuantityFilled = new SharedOrderQuantity(contractQuantity: orderDetails?.AccumulatedFillQuantity),
                 TimeInForce = orderDetails == null? null: ParseTimeInForce(orderDetails.OrderType),
                 UpdateTime = order.Data.UpdateTime,
                 PositionSide = order.Data.PositionSide == PositionSide.Net ? null : order.Data.PositionSide == PositionSide.Long ? SharedPositionSide.Long : SharedPositionSide.Short,
