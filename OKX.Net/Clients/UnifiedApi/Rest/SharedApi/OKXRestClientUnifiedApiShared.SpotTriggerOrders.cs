@@ -83,7 +83,7 @@ namespace OKX.Net.Clients.UnifiedApi
                 PlacedOrderId = order.Data.OrderIdList?.Any() == true ? order.Data.OrderIdList.First().ToString() : null,
                 OrderPrice = order.Data.OrderPrice,
                 OrderQuantity = new SharedOrderQuantity(order.Data.QuantityType == QuantityAsset.QuoteAsset ? null : order.Data.Quantity, order.Data.QuantityType == QuantityAsset.QuoteAsset ? order.Data.Quantity : null),
-                QuantityFilled = new SharedOrderQuantity(orderDetails?.QuantityFilled),
+                QuantityFilled = new SharedOrderQuantity(orderDetails?.AccumulatedFillQuantity),
                 TimeInForce = orderDetails == null ? null : ParseTimeInForce(orderDetails.OrderType),
                 UpdateTime = order.Data.UpdateTime,
                 AveragePrice = orderDetails?.AveragePrice == 0 ? null : orderDetails?.AveragePrice,
