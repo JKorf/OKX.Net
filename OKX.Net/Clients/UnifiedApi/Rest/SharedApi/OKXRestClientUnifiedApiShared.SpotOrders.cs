@@ -114,7 +114,7 @@ namespace OKX.Net.Clients.UnifiedApi
                 return HttpResult.Fail<SharedSpotOrder[]>(Exchange, validationError);
 
             var symbol = request.Symbol?.GetSymbol(FormatSymbol);
-            var order = await _api.Trading.GetOrdersAsync(symbol: symbol, ct: ct).ConfigureAwait(false);
+            var order = await _api.Trading.GetOrdersAsync(InstrumentType.Spot, symbol: symbol, ct: ct).ConfigureAwait(false);
             if (!order.Success)
                 return HttpResult.Fail<SharedSpotOrder[]>(order);
 
