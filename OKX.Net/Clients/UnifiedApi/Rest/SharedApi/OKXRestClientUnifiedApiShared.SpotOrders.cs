@@ -409,8 +409,8 @@ namespace OKX.Net.Clients.UnifiedApi
                 ClientOrderId = order.Data.ClientOrderId,
                 AveragePrice = order.Data.AveragePrice == 0 ? null : order.Data.AveragePrice,
                 OrderPrice = order.Data.Price,
-                OrderQuantity = new SharedOrderQuantity(contractQuantity: order.Data.Quantity),
-                QuantityFilled = new SharedOrderQuantity(contractQuantity: order.Data.AccumulatedFillQuantity),
+                OrderQuantity = new SharedOrderQuantity(order.Data.QuantityType == QuantityAsset.QuoteAsset ? null : order.Data.Quantity, order.Data.QuantityType == QuantityAsset.QuoteAsset ? order.Data.Quantity : null),
+                QuantityFilled = new SharedOrderQuantity(order.Data.AccumulatedFillQuantity),
                 TimeInForce = ParseTimeInForce(order.Data.OrderType),
                 UpdateTime = order.Data.UpdateTime,
 #pragma warning disable CS0618 // Type or member is obsolete
