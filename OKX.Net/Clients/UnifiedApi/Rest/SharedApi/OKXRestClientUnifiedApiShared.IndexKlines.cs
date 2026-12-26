@@ -33,7 +33,7 @@ namespace OKX.Net.Clients.UnifiedApi
 
             var symbol = request.Symbol!.GetSymbol(FormatSymbol);
             var result = await _api.ExchangeData.GetIndexKlinesAsync(
-                symbol.Split('-')[0] + "-" + symbol.Split('-')[1].Split('_')[0],
+                string.Join("-", symbol.Split('_')[0].Split('-').Take(2)),
                 interval,
                 pageParams.StartTime,
                 pageParams.EndTime,
