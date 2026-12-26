@@ -32,8 +32,11 @@ namespace OKX.Net.Clients.UnifiedApi
             var pageParams = Pagination.GetPaginationParameters(direction, limit, request.StartTime, request.EndTime ?? DateTime.UtcNow, pageRequest, false);
 
             var symbol = request.Symbol!.GetSymbol(FormatSymbol);
+            // The index of BTC-USDT-SWAP is BTC-USDT
+            var symbolParts = symbol.Split('-', '_');
+            var indexSymbol = symbolParts.Length > 1 ? symbolParts[0] + "-" + symbolParts[1] : symbol;
             var result = await _api.ExchangeData.GetIndexKlinesAsync(
-                symbol,
+                indexSymbol,
                 interval,
                 pageParams.StartTime,
                 pageParams.EndTime,
