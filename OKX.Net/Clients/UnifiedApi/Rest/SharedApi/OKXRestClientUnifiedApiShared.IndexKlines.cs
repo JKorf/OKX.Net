@@ -34,9 +34,9 @@ namespace OKX.Net.Clients.UnifiedApi
             var symbol = request.Symbol!.GetSymbol(FormatSymbol);
             // The index of BTC-USDT-SWAP is BTC-USDT
             var symbolParts = symbol.Split('-', '_');
-            var index = symbolParts.Length > 1 ? symbolParts[0] + "-" + symbolParts[1] : symbol;
+            var indexSymbol = symbolParts.Length > 1 ? symbolParts[0] + "-" + symbolParts[1] : symbol;
             var result = await _api.ExchangeData.GetIndexKlinesAsync(
-                index,
+                indexSymbol,
                 interval,
                 pageParams.StartTime,
                 pageParams.EndTime,
