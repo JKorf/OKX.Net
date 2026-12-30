@@ -42,14 +42,6 @@ namespace OKX.Net.UnitTests
             else
                 return new SharedApiTestConfig(new SharedSymbol(TradingMode.PerpetualLinear, "ETH", "USDT"), "ETH");
         }
-
-        protected override Task TestCapability<TCapability, TResult>(List<Exception> output, Func<SharedApiTestConfig, TCapability, Task<HttpResult<TResult>>> method)
-        {
-            if (typeof(TCapability) == typeof(IGetIndexPriceKlinesRest))
-                return Task.CompletedTask;
-
-            return base.TestCapability(output, method);
-        }
     }
 
     [TestFixture]
